@@ -1,3 +1,12 @@
+export interface ProjectSection {
+  title: string;
+  text: string;
+  image: string;
+  /** Looping screen recording. `image` is its poster and the reduced-motion fallback. */
+  video?: string;
+  alt: string;
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -9,6 +18,14 @@ export interface Project {
   detailImages?: string[];
   role?: string;
   client?: string;
+  /** Plays in place of the hero image on the case study page. */
+  heroVideo?: string;
+  /** Home page card image, for when the hero doesn't suit the card's crop. */
+  cardImage?: string;
+  /** Written case study. When set, each plate gets a short note above it. */
+  sections?: ProjectSection[];
+  status?: string;
+  link?: { label: string; href: string };
 }
 
 export type ViewMode = 'GRID' | 'LIST';

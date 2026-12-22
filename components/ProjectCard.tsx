@@ -42,7 +42,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       <div className={`overflow-hidden relative bg-gray-50 dark:bg-white/5 w-full ${aspectRatio}`}>
         {/* Image with High-End Scale Curve */}
         <img 
-          src={project.image} 
+          src={project.cardImage || project.image} 
           alt={project.title}
           className="w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-105"
           loading="lazy"
