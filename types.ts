@@ -22,6 +22,8 @@ export interface Project {
   heroVideo?: string;
   /** Home page card image, for when the hero doesn't suit the card's crop. */
   cardImage?: string;
+  /** Silent looping video for the home page card. cardImage is its poster. */
+  cardVideo?: string;
   /** Written case study. When set, each plate gets a short note above it. */
   sections?: ProjectSection[];
   status?: string;
