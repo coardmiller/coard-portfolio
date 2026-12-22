@@ -1,5 +1,6 @@
 import React from 'react';
 import { Project } from '../types';
+import PlateVideo from './PlateVideo';
 
 interface ProjectCardProps {
   project: Project;
@@ -16,6 +17,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   className = '',
   aspectRatio = 'aspect-[4/5]'
 }) => {
+  const mediaClass = 'w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-105';
+
   if (layout === 'list') {
     return (
       <div 
@@ -41,12 +44,21 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     >
       <div className={`overflow-hidden relative bg-gray-50 dark:bg-white/5 w-full ${aspectRatio}`}>
         {/* Image with High-End Scale Curve */}
-        <img 
-          src={project.cardImage || project.image} 
-          alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-105"
-          loading="lazy"
-        />
+        {project.cardVideo ? (
+          <PlateVideo
+            src={project.cardVideo}
+            poster={project.cardImage || project.image}
+            label={project.title}
+            className={mediaClass}
+          />
+        ) : (
+          <img 
+            src={project.cardImage || project.image} 
+            alt={project.title}
+            className={mediaClass}
+            loading="lazy"
+          />
+        )}
         
         {/* Subtle Darkening Overlay */}
         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 dark:group-hover:bg-white/10 transition-colors duration-700" />
