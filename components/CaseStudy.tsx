@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Project } from '../types';
 import RevealOnScroll from './RevealOnScroll';
 import Lightbox from './Lightbox';
+import PlateVideo from './PlateVideo';
 
 interface CaseStudyProps {
   project: Project;
@@ -13,8 +14,12 @@ interface CaseStudyProps {
 const CaseStudy: React.FC<CaseStudyProps> = ({ project, nextProject, onNext, onBack }) => {
   // Memoize to avoid recreating on every render
   const allImages = useMemo(
-    () => [project.image, ...(project.detailImages || [])],
-    [project.image, project.detailImages]
+    () => [
+      project.image,
+      ...(project.detailImages || []),
+      ...(project.sections || []).filter((section) => !section.video).map((section) => section.image),
+    ],
+    [project.image, project.detailImages, project.sections]
   );
 
   const [isDetailsOpen, setIsDetailsOpen] = useState(true);
@@ -121,6 +126,20 @@ const CaseStudy: React.FC<CaseStudyProps> = ({ project, nextProject, onNext, onB
                       <span className="text-gray-400 dark:text-gray-500 block mb-1">Year</span>
                       <span>{project.year}</span>
                     </div>
+                    {project.status && (
+                      <div>
+                        <span className="text-gray-400 dark:text-gray-500 block mb-1">Status</span>
+                        <span>{project.status}</span>
+                      </div>
+                    )}
+                    {project.link && (
+                      <div>
+                        <span className="text-gray-400 dark:text-gray-500 block mb-1">Website</span>
+                        <a href={project.link.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-gray-500 dark:hover:text-gray-400 transition-colors break-words">
+                          {project.link.label}
+                        </a>
+                      </div>
+                    )}
                 </div>
              </RevealOnScroll>
           </div>
@@ -128,24 +147,59 @@ const CaseStudy: React.FC<CaseStudyProps> = ({ project, nextProject, onNext, onB
 
         {/* Right Column: Stacked Images */}
         <div className="lg:col-span-8 flex flex-col gap-6">
-          {allImages.map((img, index) => {
-            const isHero = img === project.image;
-            return (
-              <RevealOnScroll key={index} delay={100 + index * 100}>
-                <div 
-                  className={`w-full overflow-hidden cursor-pointer group ${isHero ? 'bg-black/5 dark:bg-white/5' : 'bg-gray-100 dark:bg-white/5'}`}
-                  onClick={() => openLightbox(index)}
-                >
-                  <img 
-                    src={img} 
-                    alt={`${project.title} - Image ${index + 1}`} 
-                    className={`w-full h-auto object-contain group-hover:scale-[1.02] transition-transform duration-500 ${isHero ? 'max-h-[70vh] md:max-h-[80vh]' : ''}`}
-                    loading={index < 2 ? 'eager' : 'lazy'}
-                  />
-                </div>
+          {project.sections ? (
+            <>
+              <RevealOnScroll delay={100}>
+                {project.heroVideo ? (
+                  <PlateVideo src={project.heroVideo} poster={project.image} label={`${project.title} on an iPhone`} className="w-full h-auto" />
+                ) : (
+                  <img src={project.image} alt={project.title} className="w-full h-auto" />
+                )}
               </RevealOnScroll>
-            );
-          })}
+
+              {project.sections.map((section) => (
+                <section key={section.title} className="pt-12 md:pt-20 flex flex-col gap-6">
+                  <RevealOnScroll className="grid grid-cols-1 md:grid-cols-8 gap-x-6 gap-y-2 border-t border-black dark:border-white/20 pt-4">
+                    <h2 className="md:col-span-3 text-lg leading-relaxed">{section.title}</h2>
+                    <p className="md:col-span-5 text-lg leading-relaxed text-gray-800 dark:text-gray-200">{section.text}</p>
+                  </RevealOnScroll>
+                  <RevealOnScroll delay={100}>
+                    {section.video ? (
+                      <PlateVideo src={section.video} poster={section.image} label={section.alt} className="w-full h-auto" />
+                    ) : (
+                      <div className="w-full overflow-hidden cursor-pointer group" onClick={() => openLightbox(allImages.indexOf(section.image))}>
+                        <img
+                          src={section.image}
+                          alt={section.alt}
+                          className="w-full h-auto group-hover:scale-[1.02] transition-transform duration-500"
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+                  </RevealOnScroll>
+                </section>
+              ))}
+            </>
+          ) : (
+            allImages.map((img, index) => {
+              const isHero = img === project.image;
+              return (
+                <RevealOnScroll key={index} delay={100 + index * 100}>
+                  <div 
+                    className={`w-full overflow-hidden cursor-pointer group ${isHero ? 'bg-black/5 dark:bg-white/5' : 'bg-gray-100 dark:bg-white/5'}`}
+                    onClick={() => openLightbox(index)}
+                  >
+                    <img 
+                      src={img} 
+                      alt={`${project.title} - Image ${index + 1}`} 
+                      className={`w-full h-auto object-contain group-hover:scale-[1.02] transition-transform duration-500 ${isHero ? 'max-h-[70vh] md:max-h-[80vh]' : ''}`}
+                      loading={index < 2 ? 'eager' : 'lazy'}
+                    />
+                  </div>
+                </RevealOnScroll>
+              );
+            })
+          )}
         </div>
 
       </div>
