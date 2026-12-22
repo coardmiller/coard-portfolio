@@ -20,68 +20,13 @@ const StyleGallery = lazy(() => import('./components/StyleGallery'));
 
 // Coard Miller's Real Work
 const projects: Project[] = [
-  { 
-    id: '01', 
-    slug: 'style-studio',
-    title: 'Lowe\'s Style Studio', 
-    category: 'Spatial Computing', 
-    year: '2024', 
-    image: '/images/style-studio-hero.png',
-    detailImages: [
-      '/images/style-studio-1.png',
-      '/images/style-studio-2.png',
-      '/images/style-studio-3.png',
-      '/images/style-studio-4.png',
-      '/images/style-studio-5.png',
-      '/images/style-studio-6.png',
-      '/images/style-studio-7.png'
-    ],
-    description: 'A groundbreaking kitchen design experience built exclusively for Apple Vision Pro. Helping users visualize what a space could be before a single tile is laid.',
-    role: 'Lead Product Designer',
-    client: 'Lowe\'s Innovation Labs'
-  },
-  { 
-    id: '02', 
-    slug: 'in-store-mode',
-    title: 'Lowe\'s In-Store Mode', 
-    category: 'Mobile Product', 
-    year: '2024', 
-    image: '/images/in-store-hero.jpg',
-    detailImages: [
-      '/images/in-store-1.jpg',
-      '/images/in-store-2.jpg',
-      '/images/in-store-3.jpg',
-      '/images/in-store-hero.jpg'
-    ],
-    description: 'Helping customers quickly and easily navigate stores. Find products instantly, check inventory, and get to what you need in 112,000+ square feet.',
-    role: 'Lead Product Designer',
-    client: 'Lowe\'s Mobile'
-  },
-  { 
-    id: '03', 
-    slug: 'next-gen-concepts',
-    title: 'Next Gen Design Concepts', 
-    category: 'Design Exploration', 
-    year: '2025', 
-    image: '/images/nextgen-hero.jpg',
-    detailImages: [
-      '/images/nextgen-1.jpg',
-      '/images/nextgen-2.jpg',
-      '/images/nextgen-3.jpg',
-      '/images/nextgen-hero.jpg'
-    ],
-    description: 'Creating the future of mobile e-commerce. Exploring AI-powered product discovery, conversational shopping, and seamless omnichannel experiences.',
-    role: 'Lead Product Designer',
-    client: 'Lowe\'s Mobile'
-  },
   {
-    id: '04',
+    id: '01',
     slug: 'shows',
     title: 'Shows',
     category: 'iOS App',
     year: '2026',
     image: '/images/shows-hero.jpg',
-    cardImage: '/images/shows-1.jpg',
     heroVideo: '/videos/shows-hero.mp4',
     description: 'An iPhone journal for the concerts you’ve been to. It keeps the photos, setlist and notes from each one, and adds up who you’ve seen, where and how often. Released on the App Store in December 2026.',
     role: 'Product Designer & Developer',
@@ -129,7 +74,7 @@ const projects: Project[] = [
     ],
   },
   {
-    id: '05',
+    id: '02',
     slug: 'nix',
     title: 'Nix',
     category: 'iOS App',
@@ -175,6 +120,61 @@ const projects: Project[] = [
         alt: 'Nix on a closed and an open iPhone Duo',
       },
     ],
+  },
+  { 
+    id: '03', 
+    slug: 'style-studio',
+    title: 'Lowe\'s Style Studio', 
+    category: 'Spatial Computing', 
+    year: '2024', 
+    image: '/images/style-studio-hero.png',
+    detailImages: [
+      '/images/style-studio-1.png',
+      '/images/style-studio-2.png',
+      '/images/style-studio-3.png',
+      '/images/style-studio-4.png',
+      '/images/style-studio-5.png',
+      '/images/style-studio-6.png',
+      '/images/style-studio-7.png'
+    ],
+    description: 'A groundbreaking kitchen design experience built exclusively for Apple Vision Pro. Helping users visualize what a space could be before a single tile is laid.',
+    role: 'Lead Product Designer',
+    client: 'Lowe\'s Innovation Labs'
+  },
+  { 
+    id: '04', 
+    slug: 'in-store-mode',
+    title: 'Lowe\'s In-Store Mode', 
+    category: 'Mobile Product', 
+    year: '2024', 
+    image: '/images/in-store-hero.jpg',
+    cardImage: '/images/in-store-1.jpg',
+    detailImages: [
+      '/images/in-store-1.jpg',
+      '/images/in-store-2.jpg',
+      '/images/in-store-3.jpg',
+      '/images/in-store-hero.jpg'
+    ],
+    description: 'Helping customers quickly and easily navigate stores. Find products instantly, check inventory, and get to what you need in 112,000+ square feet.',
+    role: 'Lead Product Designer',
+    client: 'Lowe\'s Mobile'
+  },
+  { 
+    id: '05', 
+    slug: 'next-gen-concepts',
+    title: 'Next Gen Design Concepts', 
+    category: 'Design Exploration', 
+    year: '2025', 
+    image: '/images/nextgen-hero.jpg',
+    detailImages: [
+      '/images/nextgen-1.jpg',
+      '/images/nextgen-2.jpg',
+      '/images/nextgen-3.jpg',
+      '/images/nextgen-hero.jpg'
+    ],
+    description: 'Creating the future of mobile e-commerce. Exploring AI-powered product discovery, conversational shopping, and seamless omnichannel experiences.',
+    role: 'Lead Product Designer',
+    client: 'Lowe\'s Mobile'
   },
   { 
     id: '06', 
